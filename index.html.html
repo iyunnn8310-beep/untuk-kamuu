@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anugrah Terindah 🤍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#ffd6e8,#e6d9ff);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+    .glow{
+      position:absolute;inset:0;
+      background:radial-gradient(circle at top,rgba(255,255,255,.5),transparent 70%);
+      pointer-events:none;
+    }
+    .card{
+      background:rgba(255,255,255,.85);
+      backdrop-filter:blur(10px);
+      border-radius:24px;
+      padding:32px;
+      width:90%;max-width:420px;
+      text-align:center;
+      box-shadow:0 20px 40px rgba(0,0,0,.15);
+      animation:fadeIn 1.2s ease;
+    }
+    h1{font-size:1.8rem;color:#a855f7;margin-bottom:12px}
+    p{color:#555;line-height:1.6}
+    input{
+      width:100%;padding:14px;
+      border-radius:14px;border:none;
+      margin-top:20px;font-size:1rem;
+      box-shadow:inset 0 0 0 2px #fbcfe8;
+    }
+    button{
+      margin-top:16px;
+      padding:12px 24px;
+      border:none;border-radius:999px;
+      background:linear-gradient(135deg,#ec4899,#a855f7);
+      color:white;font-size:1rem;
+      cursor:pointer;
+      transition:.3s;
+    }
+    button:hover{transform:scale(1.05)}
+    .message{margin-top:20px;display:none}
+    .typing span{border-right:2px solid #aaa;animation:blink 1s infinite}
+    @keyframes blink{50%{border-color:transparent}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+    .falling{
+      position:absolute;top:-10%;
+      font-size:20px;animation:fall linear infinite;
+    }
+    @keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+    audio{margin-top:16px;width:100%}
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <div class="card">
+    <h1>Anugrah Terindah 🤍</h1>
+    <p>Tulis namamu dulu ya…</p>
+    <input id="nameInput" placeholder="Nama kamu" />
+    <button onclick="start()">Lanjutkan</button>
+
+    <div class="message" id="message"></div>
+
+    <audio controls autoplay loop>
+      <source src="anugrah-terindah.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+<script>
+  function start(){
+    const name=document.getElementById('nameInput').value.trim();
+    if(!name)return;
+    document.getElementById('nameInput').style.display='none';
+    event.target.style.display='none';
+    const msg=`Hai ${name}…<br><br>
+    Aku nggak tahu kapan tepatnya,<br>
+    tapi sejak kamu hadir,<br>
+    hal-hal kecil jadi terasa istimewa 🌸<br><br>
+    Kalau aku boleh jujur…<br>
+    mungkin kamu adalah<br>
+    <b>anugrah terindah</b> yang pelan-pelan datang<br>
+    tanpa permisi, tapi menetap 🤍<br><br>
+    <i>Ups… ternyata ini bukan prank 😌<br>Aku beneran suka kamu.</i><br><br>
+    Kalau kamu senyum sampai sini…<br>berarti prank ini berhasil 💐`;
+    typeWriter(msg);
+  }
+  function typeWriter(text){
+    const el=document.getElementById('message');
+    el.style.display='block';
+    let i=0;
+    const timer=setInterval(()=>{
+      el.innerHTML=text.slice(0,i)+"<span></span>";
+      i++;
+      if(i>text.length)clearInterval(timer);
+    },40);
+  }
+  // bunga & hati jatuh
+  setInterval(()=>{
+    const el=document.createElement('div');
+    el.className='falling';
+    el.innerHTML=Math.random()>0.5?'🌸':'💗';
+    el.style.left=Math.random()*100+'%';
+    el.style.animationDuration=5+Math.random()*5+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),10000);
+  },600);
+</script>
+</body>
+</html>
